@@ -3,10 +3,57 @@
 #		PUSH_SWAP
 
 ##	Description
-Sort stacks
+The Push swap project is a very simple and highly straightforward algorithm project:
+data must be sorted.
+You have at your disposal a set of integer values, 2 stacks, and a set of operations to
+manipulate both stacks.
 
+####	List of operations
+sa (swap a):\
+&emsp;Swap the first two elements at the top of stack a. Do nothing if there is only one or no elements.\
+sb (swap b):\
+&emsp;Swap the first two elements at the top of stack b. Do nothing if there is only one or no elements.\
+ss :\
+&emsp;sa and sb at the same time.\
+pa (push a):\
+&emsp;Take the first element at the top of b and put it at the top of a. Do nothing if b is empty.\
+pb (push b):\
+&emsp;Take the first element at the top of a and put it at the top of b. Do nothing if a is empty.\
+ra (rotate a):\
+&emsp;Shift up all elements of stack a by one. The first element becomes the last one.\
+rb (rotate b):\
+&emsp;Shift up all elements of stack b by one. The first element becomes the last one.\
+rr :\
+&emsp;ra and rb at the same time.\
+rra (reverse rotate a):\
+&emsp;Shift down all elements of stack a by one. The last element becomes the first one.\
+rrb (reverse rotate b):\
+&emsp;Shift down all elements of stack b by one. The last element becomes the first one.\
+rrr :\
+&emsp;rra and rrb at the same time.
 ##	Instructions
+Creating the program, cd into push_swap's directory
+```
+make
+```
 
+###	Arguments format
+####	options
+```--bench```, displays benchmark at the end
+#### algorithm's complexity (select one, omitting it defaults to --adaptive)
+```--simple```, uses the simple algorithm\
+```--medium```, uses the medium algorithm\
+```--complex```, uses the complex algorithm\
+```--adaptive```, uses the adaptive algorithm, which uses
+-	simple if disorder < 0.2
+-	medium if disorder >= 0.2 && disorder < 0.5
+-	complex if disorder >= 0.5
+
+
+####	Example
+```
+./push_swap --bench --simple [numbers]
+```
 
 ##	Algorithm
 
@@ -29,10 +76,39 @@ Sort stacks
 		stack a (push biggest elements first)
 - step 6: repeat step 5 for consecutive chunk till stack b is empty
 
-####	Complex Algorithm O(n log n) Radix Sort
-S
+####	Complex Algorithm Radix Sort
+```
+MAX_BITS = (CHAR_BIT * sizeof(unsigned int))
 
+radix_sort(stack)
+	└── while bits < MAX_BITS && !sorted(stack->a)
+		size = stack->a's size
+		while (size--)
+			└── convert int INT_MIN = UINT_MIN
+				if ((converted >> bits) & 1)
+				\	pb(stack)
+				else
+				\	ra(stack, 0)
+		while (stack->b)
+			pa(stack);
+		bits++;
+```
 
+###	Contribution
+####	jelau
+-	input handling
+	-	flag handling
+	-	number handling
+-	chunk sort
+-	minmax sort
+-	Makefile
+
+####	njun-hao
+-	displaying the bench
+-	calculating disorder
+-	operations
+-	radix sort
+-	adaptive sort
 
 ##	Resources
 [selection sort](https://www.youtube.com/shorts/nadI4BM0Bvw)\

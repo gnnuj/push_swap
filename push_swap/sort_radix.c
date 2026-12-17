@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:42:45 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/16 23:16:56 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:28:37 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ t_stack	*radix_sort(t_stack *stack)
 			if (!((converted >> bits) & 1))
 				pb(stack);
 			else
-				ra(stack);
+				ra(stack, 0);
 		}
 		while (stack->b)
 			pa(stack);

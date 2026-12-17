@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_minmax.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:28:30 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/16 18:38:16 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/17 16:28:30 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,9 @@ void	minmax_sort(t_stack *stack)
 		while (*((int *)stack->b->content) != max)
 		{
 			if (ft_lst_istophalf(stack->b, max))
-				rb(stack);
+				rb(stack, 0);
 			else
-				rrb(stack);
+				rrb(stack, 0);
 		}
 		pa(stack);
 	}

@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:31:30 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/16 22:21:46 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:39:25 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,16 +108,17 @@ static void	push_to_b(t_stack *stack, size_t chunk_size)
 			}
 		}
 		else
-			ra(stack);
+			ra(stack, 0);
 	}
 }
 
-void	chunk_sort(t_stack *stack)
+t_stack	*chunk_sort(t_stack *stack)
 {
 	size_t	chunk_size;
 	int		max;
 
-	index_stack_a(stack);
+	if (!index_stack_a(stack))
+		return (0);
 	chunk_size = ft_sqrt(stack->size);
 	push_to_b(stack, chunk_size);
 	while (stack->b != NULL)
@@ -126,12 +127,13 @@ void	chunk_sort(t_stack *stack)
 		while (*((int *)stack->b->content) != max)
 		{
 			if (ft_lst_istophalf(stack->b, max))
-				rb(stack);
+				rb(stack, 0);
 			else
-				rrb(stack);
+				rrb(stack, 0);
 		}
 		pa(stack);
 	}
+	return (stack);
 }
 
 /*

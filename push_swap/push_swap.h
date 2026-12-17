@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 23:43:02 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/16 22:28:09 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:35:14 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 # define COMPLEX 3
 # define ADAPTIVE 4
 
+//	Stack's Struct
 typedef struct s_stack
 {
 	t_list			*a;
@@ -43,35 +44,42 @@ typedef struct s_stack
 	size_t			rrr;
 }			t_stack;
 
+//	Chunk Sort Struct
 typedef struct s_int_index
 {
 	size_t	index;
 	int		number;
 }			t_int_index;
 
-float	compute_disorder(t_stack *s);
-void	sa(t_stack *stack);
-void	sb(t_stack *stack);
+//	Operations
+void	sa(t_stack *stack, int ss);
+void	sb(t_stack *stack, int ss);
 void	ss(t_stack *stack);
 void	pa(t_stack *stack);
 void	pb(t_stack *stack);
-void	ra(t_stack *stack);
-void	rb(t_stack *stack);
+void	ra(t_stack *stack, int rr);
+void	rb(t_stack *stack, int rr);
 void	rr(t_stack *stack);
-void	rra(t_stack *stack);;
-void	rrb(t_stack *stack);
+void	rra(t_stack *stack, int rrr);
+void	rrb(t_stack *stack, int rrr);
 void	rrr(t_stack *stack);
+
+//	Argument Handling
+int		parse_number(t_stack *stack, char *str);
+int		parse_flag(t_stack *stack, char *arg);
+void	display_bench(t_stack *stack);
+void	assign_disorder(t_stack *stack);
+
+//	Sorts
+int		sorted(t_list *lst);
 int		ft_lst_max(t_list *lst);
 int		ft_lst_istophalf(t_list *lst, int value);
 void	minmax_sort(t_stack *stack);
-void	chunk_sort(t_stack *stack);
+t_stack	*chunk_sort(t_stack *stack);
 t_stack	*radix_sort(t_stack *stack);
 t_stack	*adaptive_sort(t_stack *stack);
-void	display_bench(t_stack *stack);
-void	assign_disorder(t_stack *stack);
-int		sorted(t_list *lst);
-int		parse_number(t_stack *stack, char *str);
-int		parse_flag(t_stack *stack, char *arg);
+
+//	Helpers
 size_t	ft_sqrt(size_t nb);
 
 #endif
