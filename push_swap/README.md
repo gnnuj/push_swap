@@ -114,3 +114,12 @@ radix_sort(stack)
 [selection sort](https://www.youtube.com/shorts/nadI4BM0Bvw)\
 [bubble sort](https://www.youtube.com/shorts/VxD5ENIH1rY)\
 [merge sort](https://www.youtube.com/shorts/FiZ_BfSI6XI)
+
+
+##	To fix
+-	Readme algo justification
+-	Live code --countonly
+- 50 numbers, Generally, --complex should use fewer instructions than --simple
+- 500 ints with disorder from 10-19% fails for --adaptive
+- 3n <= 5 ops
+- 5n <= 15 ops
