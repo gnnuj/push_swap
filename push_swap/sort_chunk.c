@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   sort_chunk.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:31:30 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/17 16:39:25 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:07:09 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	assign_index(t_stack *stack)
+void	assign_index(t_stack *stack)
 {
 	t_list		*ptr;
 	t_list		*ptr2;
@@ -47,7 +47,7 @@ static void	assign_index(t_stack *stack)
 			ptr2
 */
 
-static t_stack	*index_stack_a(t_stack *stack)
+t_stack	*index_stack_a(t_stack *stack)
 {
 	t_int_index	*new_content;
 	t_list		*new;
@@ -87,7 +87,7 @@ static t_stack	*index_stack_a(t_stack *stack)
 		stack a (push biggest elements first)
 	step 6: repeat step 5 for consecutive chunk till stack b is empty
 */
-static void	push_to_b(t_stack *stack, size_t chunk_size)
+void	push_to_b(t_stack *stack, size_t chunk_size)
 {
 	size_t	pushed;
 	size_t	high;
