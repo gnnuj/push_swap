@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+         #
+#    By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/12 22:03:55 by jelau             #+#    #+#              #
-#    Updated: 2026/12/16 22:29:18 by njun-hao         ###   ########.fr        #
+#    Updated: 2026/12/18 14:04:00 by jelau            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,7 @@ LIBFT	= libft/libft.a
 PRINTF	= ft_printf/libftprintf.a
 
 SRCS	= main.c \
+		sort_mini.c \
 		sort_chunk.c \
 		sort_minmax.c \
 		sort_radix.c \

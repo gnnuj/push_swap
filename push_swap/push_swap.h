@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 23:43:02 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/17 16:35:14 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:02:47 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,9 +72,15 @@ void	assign_disorder(t_stack *stack);
 
 //	Sorts
 int		sorted(t_list *lst);
+int		ft_lst_min(t_list *lst);
 int		ft_lst_max(t_list *lst);
+int		ft_lst_min(t_list *lst);
 int		ft_lst_istophalf(t_list *lst, int value);
-void	minmax_sort(t_stack *stack);
+void	assign_index(t_stack *stack);
+t_stack	*index_stack_a(t_stack *stack);
+void	push_to_b(t_stack *stack, size_t chunk_size);
+void	mini_sort(t_stack *stack);
+t_stack	*minmax_sort(t_stack *stack);
 t_stack	*chunk_sort(t_stack *stack);
 t_stack	*radix_sort(t_stack *stack);
 t_stack	*adaptive_sort(t_stack *stack);
