@@ -6,27 +6,28 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 23:43:20 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/18 14:12:43 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/18 14:39:45 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 /*
-Brings the smallest value of a to the top by the shortest way, then
-pushes it to b.
+Rotate smallest value of stack a to the top of stack a by the shortest way, 
+then pushes it to b.
 */
 static void	push_min_to_b(t_stack *stack)
 {
 	int	min;
 
 	min = ft_lst_min(stack->a);
-	if (ft_lst_istophalf(stack->a, min))
-		while (*(int *)stack->a->content != min)
+	while (*((int *)stack->a->content) != min)
+	{
+		if (ft_lst_istophalf(stack->a, min))
 			ra(stack, 0);
-	else
-		while (*(int *)stack->a->content != min)
+		else
 			rra(stack, 0);
+	}
 	pb(stack);
 }
 
@@ -53,26 +54,31 @@ static void	sort_three(t_stack *stack)
 }
 
 /*
-Special case for stack size 2 to 5, does nothing otherwise.
+Special case for stack size 2 to 5
 */
 void	mini_sort(t_stack *stack)
 {
-	int	total;
-	int	len;
+	int	size;
 
-	total = stack->size;
-	if (total < 2 || total > 5 || sorted(stack->a))
+	size = stack->size;
+	if (size < 2 || size > 5 || sorted(stack->a))
 		return ;
-	len = total;
-	while (len > 3)
+	if (size == 2)
+		sa(stack, 0);
+	else if (size == 3)
+		sort_three(stack);
+	else if (size == 4)
 	{
 		push_min_to_b(stack);
-		len--;
-	}
-	if (len == 2)
-		sa(stack, 0);
-	else
 		sort_three(stack);
-	while (len++ < total)
 		pa(stack);
+	}
+	else
+	{
+		push_min_to_b(stack);
+		push_min_to_b(stack);
+		sort_three(stack);
+		pa(stack);
+		pa(stack);
+	}
 }

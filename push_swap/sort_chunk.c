@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:31:30 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/18 14:07:09 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/18 14:38:27 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,6 +117,8 @@ t_stack	*chunk_sort(t_stack *stack)
 	size_t	chunk_size;
 	int		max;
 
+	if (stack->size <= 5)
+		return (mini_sort(stack), stack);
 	if (!index_stack_a(stack))
 		return (0);
 	chunk_size = ft_sqrt(stack->size);
