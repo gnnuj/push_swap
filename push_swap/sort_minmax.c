@@ -6,7 +6,7 @@
 /*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:28:30 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/18 14:00:55 by jelau            ###   ########.fr       */
+/*   Updated: 2026/12/18 14:39:31 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 t_stack	*minmax_sort(t_stack *stack)
 {
 	int		max;
-	
+
 	if (stack->size <= 5)
 		return (mini_sort(stack), stack);
 	if (!index_stack_a(stack))
