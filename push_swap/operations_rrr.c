@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_rrr.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jelau <jelau@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:38:10 by jelau             #+#    #+#             */
-/*   Updated: 2026/12/17 16:35:04 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:03:20 by jelau            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,4 +69,5 @@ void	rrr(t_stack *stack)
 	(stack->rrb)--;
 	rra(stack, 1);
 	rrb(stack, 1);
+	ft_fdprintf(1, "rrr\n");
 }
