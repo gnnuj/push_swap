@@ -31,6 +31,25 @@ static unsigned int	int_to_uint(int x)
 	return ((unsigned int)x - (unsigned int)INT_MIN);
 }
 
+static void	move_false_bits(t_stack *stack, unsigned int bits)
+{
+	unsigned int	converted;
+	unsigned int	size;
+	t_list			*ptr;
+
+	ptr = stack->a;
+	size = stack->size;
+	while (size--)
+	{
+		converted = int_to_uint(*(int *)ptr->content);
+		ptr = ptr->next;
+		if (!((converted >> bits) & 1))
+			pb(stack);
+		else
+			ra(stack, 0);
+	}
+}
+
 /*
 	Radix sort
 
@@ -42,28 +61,19 @@ static unsigned int	int_to_uint(int x)
 		starting from the rightmost bit
 
 		loop through the entire list 8 times
-*/
+*/git 
 t_stack	*radix_sort(t_stack *stack)
 {
 	unsigned int	bits;
-	unsigned int	converted;
-	unsigned int	size;
-	t_list			*ptr;
 
 	bits = 0;
+	if (stack->size <= 5)
+		return (mini_sort(stack), stack);
+	else if (stack->size <= 50)
+		return (chunk_sort(stack));
 	while (bits < (CHAR_BIT * sizeof(unsigned int)) && !sorted(stack->a))
 	{
-		ptr = stack->a;
-		size = stack->size;
-		while (size--)
-		{
-			converted = int_to_uint(*(int *)ptr->content);
-			ptr = ptr->next;
-			if (!((converted >> bits) & 1))
-				pb(stack);
-			else
-				ra(stack, 0);
-		}
+		move_false_bits(stack, bits);
 		while (stack->b)
 			pa(stack);
 		bits++;
