@@ -133,10 +133,4 @@ There are some overlaps but generally the contribution is split as followed
 1. [selection sort](https://www.youtube.com/shorts/nadI4BM0Bvw)
 2. [bubble sort](https://www.youtube.com/shorts/VxD5ENIH1rY)
 3. [merge sort](https://www.youtube.com/shorts/FiZ_BfSI6XI)
-4. [l4n1skyy](https://github.com/l4n1skyy/42_push_swap) on on time-complexity of a algorithm.
-
-##	To fix
--	Live code --countonly
-- 50 numbers, Generally, --complex should use fewer instructions than --simple
-- 500 ints with disorder from 10-19% fails for --adaptive
-- check that 3n <= 5 operations, 5n <= 15 operations for radix_sort()
+4. [l4n1skyy](https://github.com/l4n1skyy/42_push_swap) on time-complexity of a algorithm.
