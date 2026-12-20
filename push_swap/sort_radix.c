@@ -6,7 +6,7 @@
 /*   By: njun-hao <njun-hao@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:42:45 by njun-hao          #+#    #+#             */
-/*   Updated: 2026/12/19 19:41:51 by njun-hao         ###   ########.fr       */
+/*   Updated: 2026/12/20 20:32:12 by njun-hao         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static void	move_false_bits(t_stack *stack, unsigned int bits)
 		Then sort them using radix sort
 		starting from the rightmost bit
 
-		loop through the entire list 8 times
+		loop through the entire list at most 32 times
 */
 
 t_stack	*radix_sort(t_stack *stack)

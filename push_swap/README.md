@@ -81,18 +81,16 @@ Chunk sort improves on min max sort by splitting the indexed values into about f
 
 ###	Complex Algorithm: Radix Sort `radix_sort()`
 
-Radix sort doesn't compare elements at all. It sorts one bit at a time, from the least significant bit to the most significant, and each pass is stable, so the order established by earlier bits is never undone. Each pass costs at most about 2n operations (one ra or pb per element, then one pa per pushed element), and the maximum number of passes depends only on the bit width which is 32 for `unsigned int`, not on how scrambled the input is. That gives O(32n), which is O(n log n) in practice since distinguishing n distinct values needs about log2(n) bits. Shifting INT_MIN to 0 (and for every subsequent integers) lets the same bit logic handle negatives, and stopping as soon as a is sorted avoids useless passes.
+Radix sort doesn't compare elements at all. It sorts one bit at a time, from the least significant bit to the most significant, and each pass is stable, so the order established by earlier bits is never undone. Each pass costs at most about 2n operations (one ra or pb per element, then one pa per pushed element), and the maximum number of passes depends only on the bit width which is 32 for `unsigned int`, not on how scrambled the input is. That gives us (32n) But for the the case where we do not know the number of bits of the type, this can be generalized to O(n log n) .
 
-```
-2^k >= n
-log2 (2^k) >= log2 (n)
-k log2(2) >= log2(n)
-k >= log2(n) 
-
-1 - Each pass over the stack costs about n operations (at most 2n if you count the pa pushes back).
-2 - The number of passes is k, the number of bits needed to tell n values apart.
-3 -  So total work = (cost per pass) × (number of passes) = 2n · k = 2n · log2(n).
-```
+$$
+\begin{aligned}
+2^k &\geq n \quad \text{where } n \text{ is the maximum number of distinct elements and } k \text{ is the number of bits for the type} \\[6pt]
+\log_2(2^k) &\geq \log_2(n) \\[6pt]
+k\log_2(2) &\geq \log_2(n) \\[6pt]
+k &\geq \log_2(n)
+\end{aligned}
+$$
 
 1. we first shift our signed integer to an unsigned integer that ranges from 0 to `UINT_MAX` (4294967295) which is removes the 0th bit from representing the sign allowing us to sort using bitwise operation.
 2. apply a mask for the last digit of the binary representation to only check the n column of the binary representation of all the integers.
@@ -134,3 +132,4 @@ There are some overlaps but generally the contribution is split as followed
 2. [bubble sort](https://www.youtube.com/shorts/VxD5ENIH1rY)
 3. [merge sort](https://www.youtube.com/shorts/FiZ_BfSI6XI)
 4. [l4n1skyy](https://github.com/l4n1skyy/42_push_swap) on time-complexity of a algorithm.
+5. ChatGPT for the help of converting text to latexV
